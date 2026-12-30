@@ -1,0 +1,8 @@
+{
+  "elevation": "USGS 3DEP lidar DEM (The National Map 3DEPElevation ImageServer), fetched at 1 m, resampled to 2 m",
+  "imagery": "USGS NAIP 4-band aerial imagery (The National Map USGSNAIPImagery ImageServer), 1 m, classified to 2 m masks",
+  "topo": "USGS The National Map USGSTopo tiles, zoom 15",
+  "osm": "OpenStreetMap contributors (ODbL) via Overpass API",
+  "canopy": "USGS 3DEP lidar point clouds (COPC, via Microsoft Planetary Computer): first returns above the ground, per 2 m cell",
+  "satellite": "Copernicus Sentinel-2 L2A, 10 m: S2A_13SCD_20230401_0_L2A, S2B_13SCD_20230406_0_L2A, S2A_13SCD_20230411_0_L2A, S2A_13SCD_20240704_0_L2A (forest density, cliffs, aspen)"
+}

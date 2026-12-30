@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Purpose Built Village · Vail</title>
+    <meta name="theme-color" content="#13202b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc400' d='M0 0H32V32H0z'/%3E%3Cpath fill='%2313202b' d='M3 25 16 5l13 20h-7l-6-10-6 10z'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="/village/assets/index-DmGF5dTL.js"></script>
+    <link rel="modulepreload" crossorigin href="/village/assets/ui-DCdkH-Sp.js">
+    <link rel="stylesheet" crossorigin href="/village/assets/index-BNSimPhn.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="Walk around Vail Village" tabindex="0"></canvas>
+    <main id="hud">
+      <nav>
+        <button id="map" aria-keyshortcuts="M">
+          <svg viewBox="0 0 24 24"><path d="M2 5 9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22" /></svg> Map
+          <span>/ All builds</span></button
+        ><button id="gear" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 6H8M12 6H22M2 17H12M16 17H22" />
+            <circle cx="10" cy="6" r="2.5" />
+            <circle cx="14" cy="17" r="2.5" />
+          </svg>
+        </button>
+      </nav>
+      <div id="notice" role="status">Opening the workshop…</div>
+      <div id="verb" hidden></div>
+      <div id="pad" hidden></div>
+      <section id="panel" hidden></section>
+    </main>
+  </body>
+</html>
