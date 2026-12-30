@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+    <meta name="robots" content="noindex" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Draw a mountain bike trail on real terrain, check it against published trail-building guidelines, and ride it. A design aid, not a plan to build from." />
+    <title>Trail Lab · Purpose Built Labs</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23090b0d'/%3E%3Cpath d='M2 13 H11 Q14 13 14 10.5 Q14 8 11 8 H5 Q2 8 2 5.5 Q2 3 5 3 H14' stroke='%23ff5a1f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <!--
+      The loading screen. It is drawn from this file alone, before any script or stylesheet has arrived, and is taken
+      away by src/main.tsx once the first page has drawn. Only transforms and opacity move.
+    -->
+    <style>html,body{background:#090b0d;height:100%;margin:0}#boot{z-index:2147483000;color:#e9edf0;-webkit-font-smoothing:antialiased;background:#090b0d;place-items:center;font-family:Archivo Variable,Archivo,system-ui,sans-serif;transition:opacity .28s,visibility 0s linear .28s;display:grid;position:fixed;inset:0}#boot[data-out]{opacity:0;visibility:hidden;pointer-events:none}.boot-card{text-align:center;justify-items:center;gap:18px;padding:24px;display:grid}.boot-mark{width:176px;height:76px}.boot-mark svg{width:100%;height:100%;display:block;overflow:visible}.boot-trail{stroke-dasharray:100;stroke-dashoffset:100px;animation:1.8s ease-in-out infinite boot-draw}@keyframes boot-draw{0%{stroke-dashoffset:100px;opacity:1}70%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:0;opacity:0}}.boot-brand{gap:3px;line-height:1.05;display:grid}.boot-brand small{letter-spacing:.2em;text-transform:uppercase;color:#67727d;font-size:9px;font-weight:600}.boot-brand b{letter-spacing:.01em;font-size:19px;font-weight:700}.boot-note{letter-spacing:.04em;color:#a4aeb8;max-width:30em;min-height:1.4em;font-family:IBM Plex Mono,ui-monospace,SF Mono,Menlo,monospace;font-size:11px}@media (prefers-reduced-motion:reduce){#boot{transition:none}.boot-trail{stroke-dashoffset:0;animation:none}}</style>
+    <script type="module" crossorigin src="/village/ride/demo/mountain-biker-labs/app/trail/assets/index-BksdYX5x.js"></script>
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/trail/assets/catalog-8UV4ohzM.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/trail/assets/dmath-Dp6hSt1f.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/trail/assets/place-C8-GKLUH.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/trail/assets/tire-CiRGXovB.js">
+    <link rel="stylesheet" crossorigin href="/village/ride/demo/mountain-biker-labs/app/trail/assets/index-vad1xsq3.css">
+  </head>
+  <body>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-card">
+        <div class="boot-mark" aria-hidden="true">
+          <svg viewBox="0 0 176 76" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- A hillside in contour lines, and a trail that crosses them in switchbacks -->
+            <path d="M6 66 Q60 54 170 62" stroke="#20262c" stroke-width="1" />
+            <path d="M10 50 Q70 36 166 46" stroke="#20262c" stroke-width="1" />
+            <path d="M18 34 Q78 18 160 30" stroke="#20262c" stroke-width="1" />
+            <path d="M30 18 Q86 4 150 14" stroke="#20262c" stroke-width="1" />
+            <path class="boot-trail" pathLength="100" d="M22 68 H128 Q146 68 146 55 Q146 42 128 42 H56 Q38 42 38 30 Q38 18 56 18 H140" stroke="#ff5a1f" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="boot-brand">
+          <small>Purpose Built Labs</small>
+          <b>Trail Lab</b>
+        </div>
+        <div class="boot-note" id="boot-note">Loading</div>
+        <noscript><div class="boot-note">Trail Lab needs JavaScript to run.</div></noscript>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script>
+      // If the app's code has not arrived after a while, say so instead of drawing for ever
+      setTimeout(function () {
+        var note = document.getElementById('boot-note');
+        var root = document.getElementById('root');
+        if (note && document.getElementById('boot') && root && !root.firstChild) note.textContent = 'Still loading. If this does not finish, check the connection and reload the page.';
+      }, 12000);
+    </script>
+  <script type="module" src="/village/ride/connect/receive.js"></script></body>
+</html>

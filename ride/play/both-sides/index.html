@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Vail Valley - Mountain Biking Sim</title>
+    <meta name="description" content="Connected ride on the Eagle Bahn survey. Full terrain detail in the test area, simplified scenery beyond it." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26 11 9l5 8 5-10 9 19z' fill='%23d9793f'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/village/ride/play/both-sides/assets/index-B5ipeIxO.js"></script>
+    <link rel="modulepreload" crossorigin href="/village/ride/play/both-sides/assets/three.core-rfuw9NS6.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/play/both-sides/assets/picture-B8ZWxD98.js">
+    <link rel="stylesheet" crossorigin href="/village/ride/play/both-sides/assets/index-CPNsLhs0.css">
+  </head>
+  <body>
+    <main id="intro">
+      <h1>Vail Valley - Mountain Biking Sim</h1>
+      <p class="lede">Connected ride on the Eagle Bahn survey. Full terrain detail in the test area, simplified scenery beyond it.</p>
+      <div data-nosnippet>
+        <p id="intro-say" role="status">Loading</p>
+        <progress id="intro-bar" max="1" value="0" aria-label="Loading"></progress>
+        <noscript><p>The game needs JavaScript.</p></noscript>
+      </div>
+      
+    </main>
+    <canvas id="view"></canvas>
+    <div id="ui"></div>
+    <script>
+      // If the game itself does not arrive or cannot be read, nothing of it is there to say so
+      addEventListener('error', () => { if (!window.game) document.getElementById('intro-say').textContent = 'The game could not be loaded. Load the page again, or try a current Chrome or Edge.'; }, true);
+    </script>
+  <script defer src="/village/ride/adapters-return.js"></script></body>
+</html>

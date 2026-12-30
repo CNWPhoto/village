@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+    <meta name="robots" content="noindex" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Design and test mountain bike jumps, drops and berms: the speed each one needs, how hard it lands, and how to build it." />
+    <title>Bike Jump Lab · Purpose Built Labs</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23090b0d'/%3E%3Cpath d='M1 13 Q5 13 7 8 L7 13 M9 13 L9 9 L15 13' stroke='%23ff5a1f' stroke-width='1.6' fill='none'/%3E%3C/svg%3E" />
+    <!--
+      The loading screen. It is drawn from this file alone, before any script or stylesheet has arrived, and stays
+      over the app until the first page is usable (src/boot.ts takes it away). Only transforms and opacity move, so
+      it keeps moving while the app is busy starting up.
+    -->
+    <style>html,body{background:#090b0d;height:100%;margin:0}#boot{z-index:2147483000;color:#e9edf0;-webkit-font-smoothing:antialiased;background:#090b0d;place-items:center;font-family:Archivo Variable,Archivo,system-ui,sans-serif;transition:opacity .28s,visibility 0s linear .28s;display:grid;position:fixed;inset:0}#boot[data-out]{opacity:0;visibility:hidden;pointer-events:none}.boot-card{text-align:center;justify-items:center;gap:18px;padding:24px;display:grid}.boot-mark{width:176px;height:76px;position:relative}.boot-mark svg{width:100%;height:100%;display:block;overflow:visible}.boot-x{width:0;height:0;animation:1.5s linear infinite boot-x;position:absolute;top:30px;left:60px}.boot-y{background:#e9edf0;border-radius:50%;width:8px;height:8px;animation:1.5s infinite boot-y;position:absolute;top:-4px;left:-4px}@keyframes boot-x{0%{opacity:0;transform:translate(0)}8%{opacity:1}66%{opacity:1}74%,to{opacity:0;transform:translate(57px)}}@keyframes boot-y{0%{animation-timing-function:cubic-bezier(.33,.67,.67,1);transform:translateY(0)}34%{animation-timing-function:cubic-bezier(.33,0,.67,.33);transform:translateY(-19px)}74%,to{transform:translateY(8px)}}.boot-brand{gap:3px;line-height:1.05;display:grid}.boot-brand small{letter-spacing:.2em;text-transform:uppercase;color:#67727d;font-size:9px;font-weight:600}.boot-brand b{letter-spacing:.01em;font-size:19px;font-weight:700}.boot-note{letter-spacing:.04em;color:#a4aeb8;max-width:30em;min-height:1.4em;font-family:IBM Plex Mono,ui-monospace,SF Mono,Menlo,monospace;font-size:11px}@media (prefers-reduced-motion:reduce){#boot{transition:none}.boot-x{animation:none;transform:translate(20px)}.boot-y{animation:none;transform:translateY(-19px)}}</style>
+    <script type="module" crossorigin src="/village/ride/demo/mountain-biker-labs/app/jump/assets/index-ClJF2HU0.js"></script>
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/src-CW_PuQfG.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/tire-lp7dRYHV.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/feel-CmTItI4W.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/preload-helper-Ku2Ig5sf.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/types-CPX-7pCw.js">
+    <link rel="modulepreload" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/View3DSlot-D3sGPYdo.js">
+    <link rel="stylesheet" crossorigin href="/village/ride/demo/mountain-biker-labs/app/jump/assets/index-1xYVdsxt.css">
+  </head>
+  <body>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-card">
+        <div class="boot-mark" aria-hidden="true">
+          <svg viewBox="0 0 176 76" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 70 H172" stroke="#20262c" stroke-width="1" />
+            <path d="M60 30 Q87 -12 117 38" stroke="#3a444e" stroke-width="1" stroke-dasharray="2 4" />
+            <path d="M8 70 Q42 70 60 36 V70" stroke="#ff5a1f" stroke-width="2" />
+            <path d="M100 70 V40 H112 L168 70" stroke="#ff5a1f" stroke-width="2" />
+          </svg>
+          <i class="boot-x"><i class="boot-y"></i></i>
+        </div>
+        <div class="boot-brand">
+          <small>Purpose Built Labs</small>
+          <b>Bike Jump Lab</b>
+        </div>
+        <div class="boot-note" id="boot-note">Loading</div>
+        <noscript><div class="boot-note">Bike Jump Lab needs JavaScript to run.</div></noscript>
+      </div>
+    </div>
+    <div id="root" inert aria-busy="true"></div>
+    <script>
+      // If the app's code has not arrived after a while, say so instead of turning for ever
+      setTimeout(function () {
+        var note = document.getElementById('boot-note');
+        var root = document.getElementById('root');
+        if (note && document.getElementById('boot') && root && !root.firstChild) note.textContent = 'Still loading. If this does not finish, check the connection and reload the page.';
+      }, 12000);
+    </script>
+  <script type="module" src="/village/ride/connect/receive.js"></script></body>
+</html>

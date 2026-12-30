@@ -9,9 +9,19 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc400' d='M0 0H32V32H0z'/%3E%3Cpath fill='%2313202b' d='M3 25 16 5l13 20h-7l-6-10-6 10z'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="/village/assets/index-DmGF5dTL.js"></script>
-    <link rel="modulepreload" crossorigin href="/village/assets/ui-DCdkH-Sp.js">
-    <link rel="stylesheet" crossorigin href="/village/assets/index-BNSimPhn.css">
+    <script type="module" crossorigin src="/village/assets/index-Dq3ixX36.js"></script>
+    <link rel="modulepreload" crossorigin href="/village/assets/ui-C4RddIXn.js">
+    <link rel="stylesheet" crossorigin href="/village/assets/index-CTfIpbaK.css">
+  <link rel="modulepreload" href="/village/assets/game-YG1t97sX.js" crossorigin>
+    <link rel="preload" as="fetch" href="/village/valley/grid.dat" crossorigin>
+    <link rel="preload" as="fetch" href="/village/valley/trees.dat" crossorigin>
+    <link rel="preload" as="fetch" href="/village/valley/lodges.dat" crossorigin>
+    <link rel="preload" as="fetch" href="/village/ski/relief.json" crossorigin>
+    <link rel="preload" as="image" href="/village/finish/concrete.webp" crossorigin>
+    <link rel="preload" as="image" href="/village/finish/concrete-n.webp" crossorigin>
+    <link rel="preload" as="image" href="/village/valley/leaves.webp" crossorigin>
+    <link rel="preload" as="image" href="/village/valley/valley-first.webp" crossorigin>
+    <link rel="preload" as="image" href="/village/valley/canopy-first.webp" crossorigin>
   </head>
   <body>
     <canvas id="view" aria-label="Walk around Vail Village" tabindex="0"></canvas>
@@ -26,6 +36,11 @@
             <circle cx="10" cy="6" r="2.5" />
             <circle cx="14" cy="17" r="2.5" />
           </svg>
+        </button>
+        <button id="mute" hidden aria-label="Mute village audio" title="Mute village audio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="waves" d="M15.4 8.6a5 5 0 0 1 0 6.8M18.4 5.6a9 9 0 0 1 0 12.8"/>
+          <path class="mute" d="m16 9 6 6m0-6-6 6"/></svg>
         </button>
       </nav>
       <div id="notice" role="status">Opening the workshop…</div>

@@ -1,0 +1,190 @@
+{
+ "format": "pbl.area-pack",
+ "version": 1,
+ "id": "vail-eagle-bahn",
+ "name": "Vail: Eagle Bahn gondola, Eagle's Nest to Lionshead",
+ "epsg": 26913,
+ "box": {
+  "west": 380150,
+  "south": 4386200.0,
+  "east": 381250.0,
+  "north": 4389120
+ },
+ "grid": {
+  "nx": 1101,
+  "nz": 2921,
+  "cell": 1.0
+ },
+ "heightRange": [
+  2458.965,
+  3163.318
+ ],
+ "built": "2026-12-06",
+ "layers": {
+  "height": {
+   "file": "height.bin.gz",
+   "source": "USGS 3DEP 1 m elevation, through the 3DEP elevation service",
+   "product": "CO_Central_Western_2016",
+   "captured": "2016-09-07",
+   "resolution": 1.0,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "Copied from the Vail ski game's download of 2026-11-14. The USGS elevation service had resampled it by half a metre onto whole-metre positions, which smooths the ground very slightly. Bare ground only: rocks, roots, logs and anything smaller than about a metre are not in it.",
+   "meta": {
+    "encoding": "mm-plane-zigzag",
+    "coarseShare": 0.0,
+    "lidarGroundCheck": {
+     "about": "height of the lidar's own ground points above this grid, m: 1st, 5th, 50th, 95th and 99th percentile",
+     "values": [
+      -0.237,
+      -0.134,
+      -0.008,
+      0.112,
+      0.205
+     ]
+    }
+   }
+  },
+  "canopy": {
+   "file": "canopy.bin.gz",
+   "source": "USGS 3DEP lidar point cloud (Microsoft Planetary Computer copy)",
+   "product": "USGS_LPC_CO_Central_Western_2016_LAS_2018",
+   "captured": "2016-09-07",
+   "resolution": 1.0,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "Highest lidar return above the ground in each 1 m cell, where it is 2 m or more. 4.0 points per square metre; 3.9 % of cells had no return and are filled from their neighbours.",
+   "meta": {
+    "encoding": "uint8",
+    "step": 0.25,
+    "pointsPerSquareMetre": 3.98,
+    "coverShare": 0.408
+   }
+  },
+  "imagery": {
+   "file": "imagery.jpg",
+   "source": "USDA NAIP aerial photography (Microsoft Planetary Computer copy)",
+   "product": "co_m_3910629_ne_13_030_20230907_20240104, co_m_3910621_se_13_030_20230907_20240104",
+   "captured": "2023-09-07",
+   "resolution": 0.5,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "Photographed at 0.3 m and stored at 0.5 m. It was taken in a different year from the lidar, and sits up to about a metre off it: tall trees lean away from the centre of each photo.",
+   "meta": {
+    "width": 2200,
+    "height": 5840,
+    "pixel": 0.5,
+    "ndvi": true,
+    "ndviEncoding": "uint8: (ndvi + 1) * 127.5 on the height grid"
+   }
+  },
+  "vegtype": {
+   "file": "vegtype.json",
+   "source": "LANDFIRE Existing Vegetation Type (USGS and USDA Forest Service)",
+   "product": "LANDFIRE 2025 (LF2025 EVT, CONUS)",
+   "captured": "2025 (mapped from satellite images)",
+   "resolution": 30.0,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "A 30 m map of the kind of plant community. It is right about the general type more often than about any single cell."
+  },
+  "trees": {
+   "file": "trees.bin.gz",
+   "source": "Found in the USGS 3DEP lidar point cloud by this tool",
+   "product": "USGS_LPC_CO_Central_Western_2016_LAS_2018",
+   "captured": "2016-09-07",
+   "resolution": 1.0,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "Single trees 2 m and taller, found as peaks of the lidar canopy. Not checked in this pack. The only check so far was in pinyon-juniper country at Eagle, and this pack's forest may do better or worse: in open ground nearly every tree was found; where crowns touch, trees are merged or split wrongly, with about two in three found in broken woodland and about half in dense stands. Trees that have grown, died or been cut since the lidar flight are wrong. Species is a guess from the stand type, elevation and crown shape.",
+   "meta": {
+    "count": 30701,
+    "encoding": "uint32 count; float32 x, z, height, crown radius per tree; then uint8 species, confidence per tree",
+    "species": [
+     "unknown",
+     "juniper",
+     "pinyon",
+     "douglas-fir",
+     "ponderosa",
+     "aspen",
+     "lodgepole",
+     "spruce",
+     "subalpine-fir",
+     "oak",
+     "cottonwood"
+    ],
+    "speciesCounts": {
+     "douglas-fir": 7456,
+     "aspen": 5158,
+     "lodgepole": 7474,
+     "spruce": 6394,
+     "subalpine-fir": 4219
+    },
+    "minHeight": 2.0,
+    "check": null,
+    "autumnPhotoUsed": true
+   }
+  },
+  "shrubs": {
+   "file": "shrubs.bin.gz",
+   "source": "Measured from the USGS 3DEP lidar point cloud by this tool",
+   "product": "USGS_LPC_CO_Central_Western_2016_LAS_2018",
+   "captured": "2016-09-07",
+   "resolution": 2.0,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "Share of lidar returns that stopped between 0.25 m and 2 m above the ground, and the highest of them. Plants shorter than 0.25 m cannot be told from the ground and are missing, so low sagebrush is under-counted.",
+   "meta": {
+    "nx": 551,
+    "nz": 1461,
+    "cell": 2.0,
+    "encoding": "two uint8 grids: cover * 255, then height / 0.01 m",
+    "meanCover": 0.0471
+   }
+  },
+  "soil": {
+   "file": "soil.json",
+   "source": "USDA NRCS soil survey (SSURGO, through Soil Data Access)",
+   "product": "Holy Cross Area, Colorado, Parts of Eagle, Garfield, Mesa, Pitkin, and Summit Counties (CO654); Aspen-Gypsum Area, Colorado, Parts of Eagle, Garfield, and Pitkin Counties (CO655)",
+   "captured": "survey data as published 9/2/2026",
+   "resolution": 10.0,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "Soil map units were drawn for farm and range planning at about 1:24,000: a boundary can be tens of metres out, and each unit mixes several soils. Texture is for the top layer of each unit's main soils."
+  },
+  "trails": {
+   "file": "trails.json",
+   "source": "USGS National Digital Trails (The National Map) and OpenStreetMap contributors",
+   "product": "USGS National Digital Trails (The National Map), fetched 2026-12-06: USFS Trails Update 03/2026 (1 lines); OpenStreetMap contributors, copied from the Vail ski game's download, data of 2026-11-14",
+   "captured": "2026-11-14",
+   "resolution": 3,
+   "licence": "USGS National Digital Trails, lines supplied by federal land managers: US public domain (U.S. Government work). OpenStreetMap: Open Database Licence (ODbL) 1.0, \u00a9 OpenStreetMap contributors; the OpenStreetMap lines in this file stay under ODbL.",
+   "note": "Lines as mapped by their sources, mostly from GPS tracks: often several metres off the trail you can see in the photo. For reference only. An OpenStreetMap path that runs alongside a land manager's trail for most of its length is taken to be the same trail and left out. Whether a trail is open, legal or closed for part of the year is not recorded here.",
+   "meta": {
+    "kinds": {
+     "trail": 22,
+     "lift": 9,
+     "ski-run": 46,
+     "track": 12,
+     "road": 153
+    }
+   }
+  },
+  "backdrop": {
+   "file": "backdrop.bin.gz",
+   "source": "USGS 3DEP elevation and NAIP photo mosaic, copied from the Vail ski game's download",
+   "product": "3DEP national grid; The National Map NAIP mosaic",
+   "captured": "fetched 2026-11-14; survey years vary",
+   "resolution": 30.0,
+   "licence": "US public domain (U.S. Government work)",
+   "note": "The land beyond the pack, for the view only. Nothing is measured from it. Its picture is from a different year than the pack photo; the viewer scales its colour to match over the pack.",
+   "meta": {
+    "nx": 1537,
+    "nz": 1537,
+    "cell": 30.0,
+    "x0": -16750.0,
+    "z0": -16752.0,
+    "encoding": "uint16, 0.25 m steps",
+    "image": "backdrop.jpg",
+    "gain": [
+     1.84,
+     1.871,
+     1.73
+    ]
+   }
+  }
+ }
+}
